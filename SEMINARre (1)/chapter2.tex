@@ -1,0 +1,70 @@
+\chapter{Literature Review}
+
+\section{UAVs in Wireless Communication}
+Unmanned Aerial Vehicles (UAVs) have emerged as flexible platforms for deploying wireless communication relays in both urban and rural environments. Their ability to dynamically adjust altitude and position allows optimization of signal coverage, reduction of multipath effects, and mitigation of obstruction-related attenuation \cite{paper1, paper2}. UAVs are particularly useful in scenarios where ground-based communication infrastructure is limited or unavailable, such as disaster zones, remote sensing, and environmental monitoring.
+
+Several studies have explored the impact of UAV flight parameters on communication performance. For instance, flight altitude, trajectory, and hovering patterns significantly influence line-of-sight conditions, signal strength, and packet delivery reliability. However, challenges remain in ensuring consistent performance in semi-urban or cluttered environments.
+
+\section{LoRa Technology for IoT}
+LoRa (Long Range) technology is designed for low-power, wide-area communication. Its characteristics—low data rate, long-range coverage, and robustness to interference—make it particularly suitable for sensor networks and IoT applications in remote regions \cite{paper3}. LoRa employs chirp spread spectrum modulation, which enables reliable communication under adverse environmental conditions and reduces energy consumption per transmitted bit.
+
+Comparative studies indicate that LoRa networks outperform traditional cellular or Wi-Fi networks in terms of energy efficiency and cost-effectiveness when deployed in low-data-rate, long-range scenarios. However, its limitations include low throughput and sensitivity to electromagnetic interference, necessitating careful system design when integrated with mobile platforms such as UAVs.
+
+\section{Integration of UAVs and LoRa}
+Experimental UAV-LoRa systems have been investigated for applications such as environmental monitoring, smart agriculture, and disaster management \cite{paper2, paper4}. These studies highlight several factors that influence communication performance:  
+
+\begin{itemize}
+    \item \textbf{UAV altitude:} Higher altitudes generally improve line-of-sight, increasing coverage distance and received signal strength.  
+    \item \textbf{Transmission power:} Adjusting LoRa transmission power balances energy consumption and communication reliability.  
+    \item \textbf{Environmental conditions:} Urban structures, vegetation, and terrain irregularities can attenuate signals and reduce reliability.  
+\end{itemize}
+
+While prior research demonstrates the feasibility of UAV-assisted LoRa communication, most studies focus on **single UAV deployments, static flight patterns, or open-field conditions**, leaving mobility, semi-urban obstruction, and multi-UAV scenarios less explored.
+
+\subsection*{System Architecture Overview}
+Figure~\ref{fig:uav_lora_overview} illustrates a typical UAV-based LoRa system, including UAV nodes with LoRa transceivers and onboard processing units (e.g., Raspberry Pi), as well as a ground station for data aggregation and monitoring.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.8\linewidth]{IMAGES/UAV_LORA.jpg} % placeholder image
+    \caption{Block diagram illustrating UAV-based LoRa communication system with UAV node, LoRa transceiver, and ground station.}
+    \label{fig:uav_lora_overview}
+\end{figure}
+
+\section{Summary of Recent Literature}
+Table~\ref{tab:literature} summarizes key studies on UAV-based LoRa communication, highlighting their focus, key findings, and limitations.
+
+
+\begin{table}[ht]
+    \centering
+    \renewcommand{\arraystretch}{1.3} % row height
+    \begin{tabularx}{\textwidth}{|c|X|X|X|}
+        \hline
+        \textbf{Study} & \textbf{Focus} & \textbf{Key Findings} & \textbf{Limitations} \\
+        \hline
+        Paper 1 & LoRa UAV coverage modelling & Coverage increases with altitude and open terrain & Focused only on open-field scenarios \\
+        Paper 2 & UAV relay for sensor data & Reliable packet delivery up to 4 km & Single UAV deployment; urban obstacles not considered \\
+        Paper 3 & LoRa vs Cellular in agriculture & LoRa more energy efficient, lower cost & Limited to stationary gateways \\
+        Paper 4 & Disaster management networks & UAV-LoRa rapid deployment, resilient to failures & Did not evaluate mobility effects or packet loss under movement \\
+        \hline
+    \end{tabularx}
+    \caption{Summary and critical analysis of recent literature on UAV-based LoRa communication}
+    \label{tab:literature}
+\end{table}
+
+
+
+\section{Gap Analysis}
+Although existing studies demonstrate the potential of UAV-assisted LoRa networks, several research gaps persist:
+
+\begin{itemize}
+    \item Most studies evaluate static UAV nodes or fixed flight paths, providing limited insight into dynamic mobility scenarios.  
+    \item Semi-urban and obstructed environments are less explored, yet they are critical for real-world deployments.  
+    \item Multi-UAV networks and collaborative relay strategies have not been extensively investigated.  
+    \item Energy consumption analysis in combination with payload and flight dynamics is often missing.  
+\end{itemize}
+
+These gaps motivate the present study to systematically investigate UAV mobility, LoRa link reliability, and energy consumption under **realistic operational conditions**, including variable altitudes, semi-urban environments, and practical UAV payloads.
+
+\section*{Conclusion}
+The literature establishes that UAVs are effective mobile communication nodes and LoRa is a suitable long-range low-power technology. However, there is limited experimental analysis combining UAV mobility, variable altitudes, and semi-urban obstacles. This motivates the design and evaluation of a UAV-based LoRa system that addresses these challenges, forming the foundation of this work.

@@ -1,0 +1,85 @@
+\chapter{Introduction}
+
+\section*{Background}
+Unmanned Aerial Vehicles (UAVs), commonly known as drones, have revolutionized applications across surveillance, environmental monitoring, disaster management, and remote sensing. Their ability to access difficult terrains, provide real-time data, and support flexible deployment makes them invaluable in modern technological ecosystems.  
+
+A critical aspect of UAV operation is the availability of reliable communication links for control, telemetry, and data transmission. Traditional wireless technologies such as Wi-Fi and Bluetooth are often limited by range and line-of-sight constraints. In contrast, LoRa (Long Range) technology offers a compelling solution with its **low power consumption**, **long-range capabilities**, and **robustness in challenging environments**.  
+
+Integrating LoRa with UAV platforms enables novel applications in remote sensing and Internet of Things (IoT) networks, particularly in areas lacking conventional communication infrastructure.
+
+\section*{Motivation for UAV-Based LoRa Systems}
+UAV applications require a balance between **range, power efficiency, and reliability**. Table~\ref{tab:comm_comparison} compares LoRa, Wi-Fi, and Bluetooth on key parameters relevant to UAV-based communication.
+
+
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.3} % row height
+    \setlength{\tabcolsep}{4pt} % slightly reduce padding to fit page
+    \begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}l|
+                                 >{\centering\arraybackslash}X|
+                                 >{\centering\arraybackslash}X|
+                                 >{\centering\arraybackslash}X|}
+        \hline
+        \textbf{Parameter} & \textbf{LoRa} & \textbf{Wi-Fi} & \textbf{BLE} \\
+        \hline
+        Typical Range & 2–10 km (urban/open field) & 50–200 m & 10–100 m \\
+        Data Rate & 0.3–50 kbps & 1–600 Mbps & 0.1–3 Mbps \\
+        Power Consumption & Very Low & Moderate & Low \\
+        Reliability in Obstructed Environments & High & Medium & Low \\
+        Cost & Low & Moderate & Low \\
+        Suitability for UAVs & Excellent & Limited for long range & Limited \\
+        \hline
+    \end{tabularx}
+    \caption{Comparison of LoRa, Wi-Fi, and Bluetooth for UAV-based communication}
+    \label{tab:comm_comparison}
+\end{table}
+
+
+
+
+
+From Table~\ref{tab:comm_comparison}, it is evident that **LoRa provides the optimal combination of long-range coverage, low power consumption, and reliable connectivity**, making it ideal for UAV-assisted communication networks, especially for remote or emergency deployments.
+
+\section*{Objectives of the Study}
+The main objectives of this project are:
+\begin{itemize}
+    \item To design and integrate a LoRa communication module with a UAV platform.  
+    \item To evaluate communication performance metrics such as RSSI, SNR, and Packet Delivery Ratio (PDR) under varying UAV altitudes and distances.  
+    \item To analyze power consumption and coverage performance to assess suitability for real-world UAV missions.  
+    \item To identify implementation challenges, such as interference, signal attenuation, and mobility effects, and propose solutions.  
+\end{itemize}
+
+\section*{Scope and Applications}
+The UAV-based LoRa system developed in this work can be applied to:  
+\begin{itemize}
+    \item \textbf{Disaster management:} Rapid deployment of temporary communication networks in areas affected by natural calamities.  
+    \item \textbf{Remote monitoring:} Environmental sensing, agricultural monitoring, and wildlife tracking in inaccessible regions.  
+    \item \textbf{Defense and emergency response:} Establishing communication links in areas with limited or disrupted network infrastructure.  
+    \item \textbf{IoT network extension:} Providing long-range connectivity for IoT devices in sparse or challenging environments.  
+\end{itemize}
+
+\section*{System Overview}
+The overall architecture of the UAV-based LoRa system can be illustrated with images showing:  
+
+\begin{itemize}
+    \item UAV platform with LoRa module and Raspberry Pi integration.  
+    \item LoRa ground station setup and antenna orientation.  
+    \item Block diagram of UAV-LoRa system showing data flow, telemetry, and control.  
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{IMAGES/The-UAV-based-LoRa-gateway-communication-network.png} 
+    \caption{Schematic/photograph of the UAV-based LoRa system}
+    \label{fig:uav_system}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{IMAGES/VXH30S-High-quality-Ground-Control-Station-for-Drone-1.jpg} % placeholder image
+    \caption{Ground station setup for LoRa communication}
+    \label{fig:ground_station}
+\end{figure}
+
+These images provide a clear visual understanding of the hardware configuration, data flow, and overall system design.

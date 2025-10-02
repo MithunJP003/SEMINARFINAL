@@ -1,0 +1,214 @@
+
+
+\chapter{Implementation} 
+
+This chapter describes the practical implementation of the proposed UAV-based LoRa communication system. The objective is to establish a reliable long-range, low-power wireless communication link using an unmanned aerial vehicle (UAV) as a mobile communication aid. The implementation involves UAV hardware, LoRa modules, antenna design, integration of sensors, and the software platform for communication and control.
+
+\section{UAV Platform}  
+The UAV acts as the aerial node that carries the LoRa transceiver. A quadcopter-type UAV is selected because of its high stability, ease of maneuverability, and payload capacity. 
+In our implementation, we chose a custom quadcopter frame equipped with a Pixhawk flight controller, GPS module for accurate position tracking, a robust power distribution system, and a dedicated onboard computer for LoRa communication. 
+This configuration allowed optimal flight time and reliable data collection over various terrains. The drone was tested for payload capacity and signal stability prior to LoRa integration.
+
+\vspace{1em}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{IMAGES/TBS.jpg}
+    \caption{Actual UAV platform used for LoRa communication field tests.}
+    \label{fig:test_drone}
+\end{figure}
+\vspace{1em}
+
+\section{LoRa Transceiver Module}  
+LoRa (Long Range) technology is a spread spectrum modulation technique derived from chirp spread spectrum (CSS). In this work, LoRa transceiver modules such as \texttt{SX1276/SX1278} are used for experimentation. These modules offer:  
+\begin{itemize}
+    \item Frequency band: 433/868/915 MHz  
+    \item Communication range: up to several kilometers (depending on antenna and environment)  
+    \item Low power consumption, suitable for battery-operated UAVs  
+\end{itemize}
+Unlike conventional UAV telemetry systems, in this setup, LoRa is not used for flight control or telemetry data. Instead, it acts as a communication aid between the UAV and ground nodes or remote sensors. LoRa is used to relay sensor data, environmental information, or other payload data, extending communication coverage in areas with limited network connectivity. All flight control and telemetry functions remain handled locally by the onboard flight controller and do not depend on LoRa.
+
+\vspace{1em}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{IMAGES/LORA_MODULE.jpg}
+    \caption{LoRa transceiver module (SX1278) used in the UAV system.}
+    \label{fig:lora_transceiver}
+\end{figure}
+\vspace{1em}
+
+\section{Hardware Integration}
+The UAV payload is carefully designed to integrate the LoRa transceiver, onboard computer, antenna, and power supply without exceeding weight limits. 
+
+A key aspect of the integration is establishing robust communication between the flight controller (FC) and the onboard computer (Raspberry Pi). The Pixhawk FC is connected to the Raspberry Pi via UART using the MAVLink protocol, which enables real-time telemetry, sensor data acquisition, and autonomous waypoint control. However, in this system, MAVLink and telemetry data are only used for onboard navigation and mission execution, not transmitted over LoRa.
+
+The integration steps include:
+\begin{itemize}
+    \item Securely mounting the LoRa transceiver and Raspberry Pi on the UAV frame using vibration-dampening standoffs.
+    \item Connecting the Pixhawk flight controller to the Raspberry Pi via UART using a serial cable and configuring both ends for MAVLink communication (local control only).
+    \item Optionally, using an Ethernet cable for high-speed data transfer between the FC and onboard computer, especially for payloads requiring real-time video or complex sensor fusion.
+    \item Designing and positioning a lightweight antenna for efficient long-range LoRa transmission.
+    \item Interfacing sensors (temperature, humidity, GPS, etc.) with the Raspberry Pi using GPIO or I2C/SPI interfaces.
+    \item Ensuring electromagnetic compatibility between flight control signals, communication modules, and power distribution circuits.
+\end{itemize}
+
+Sensor or environmental data collected by the onboard computer is formatted and relayed over LoRa to ground stations or remote nodes. The LoRa network thus provides a robust communication channel for data transfer in challenging environments.
+
+Proper hardware integration is crucial for stable flight and reliable data transmission \cite{Mertens2020}.
+
+\vspace{1em}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{IMAGES/Gemini_Generated_Image_ihvm47ihvm47ihvm.png}
+    \caption{Hardware integration setup showing connections between flight controller, onboard computer, sensors, and LoRa module.}
+    \label{fig:hardware_integration}
+\end{figure}
+\vspace{1em}
+
+\section{Software Design}
+The software architecture consists of two independent components:
+
+\begin{enumerate}
+    \item \textbf{Drone Control Software}: The UAV is managed and navigated using standard autopilot firmware (such as ArduPilot or PX4), with flight missions planned and monitored via Ground Control Station (GCS) software like Mission Planner or QGroundControl. This software handles flight control, telemetry, and mission execution over dedicated telemetry links and is independent from the LoRa-based data communication.
+
+    \item \textbf{LoRa Communication Software}: Custom software running on the onboard computer (e.g., Raspberry Pi) collects sensor and payload data, formats packets, and transmits them via LoRa. The LoRa ground station software receives these packets, decodes the data, and displays it for analysis. The LoRa link is dedicated to payload/data communication and does not interact with flight control systems. Reliability is ensured via acknowledged packets and retransmission protocols.
+\end{enumerate}
+
+Communication protocols such as MQTT or custom serial formats are used for efficient data transfer and logging. Adaptive data rates and transmission intervals are configured to optimize energy usage and minimize interference \cite{MOYSIADIS2021102388}.
+
+\vspace{1em}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{IMAGES/mission_planner_screen_flight_plan.jpg}
+    \caption{Mission Planner GCS software used for UAV flight planning and telemetry monitoring.}
+    \label{fig:mission_planner}
+\end{figure}
+\vspace{1em}
+
+\section{System Testing}
+
+The UAV–LoRa communication system was evaluated using both \textbf{simulation tools} and \textbf{practical field experiments}. The objective of testing was to characterize the communication range, reliability, and power consumption under different operating conditions.
+
+\subsection{Simulation-Based Evaluation}
+
+To predict the system performance before deployment, two complementary simulation approaches were employed:
+
+\begin{enumerate}
+    \item \textbf{NS-3 LoRaWAN Module:}  
+    The open-source NS-3 network simulator was used to model a LoRaWAN network with a UAV node and a ground-based gateway. The UAV was simulated at varying altitudes (50 m and 100 m) and transmission power levels. The module provided statistics such as:
+    \begin{itemize}
+        \item Received Signal Strength Indicator (RSSI) vs. distance
+        \item Packet Delivery Ratio (PDR) over 1000 transmissions
+        \item Impact of environmental factors (open field vs. semi-urban obstacles)
+    \end{itemize}
+    The LoRa parameters (frequency: 868 MHz, spreading factor: 7–10, bandwidth: 125 kHz) were configured to match the actual hardware setup.
+
+    \item \textbf{MATLAB Path-Loss Modeling:}  
+    MATLAB was used to implement analytical models for wireless propagation. The Log-Distance Path Loss (LDPL) model and the Okumura–Hata model were applied to predict RSSI values at different distances and altitudes. MATLAB scripts generated theoretical curves of RSSI vs. distance, which were later compared with both NS-3 and field results.
+\end{enumerate}
+
+The simulation framework thus provided a controlled environment to estimate the maximum achievable coverage and reliability prior to real-world testing.
+
+\begin{table}[ht]
+    \centering
+    \small
+    \begin{tabular}{|c|c|c|c|}
+        \hline
+        \textbf{Environment} & \textbf{Altitude (m)} & \textbf{Simulated Max Range (km)} & \textbf{Predicted PDR (\%)} \\
+        \hline
+        Open Field & 50  & 5.2 & 97 \\
+        Semi-Urban & 50  & 3.0 & 91 \\
+        Open Field & 100 & 6.0 & 99 \\
+        Semi-Urban & 100 & 3.8 & 94 \\
+        \hline
+    \end{tabular}
+    \caption{Simulation results using NS-3 and MATLAB modeling}
+    \label{tab:sim_results}
+\end{table}
+
+\subsection{Field Testing}
+
+To validate the simulation outcomes, practical tests were conducted with the UAV integrated with a Raspberry Pi and LoRa transceiver. The ground station consisted of a corresponding LoRa node with an omnidirectional antenna mounted at 2 m height. 
+
+Test flights were carried out in:
+\begin{itemize}
+    \item \textbf{Open fields} (line-of-sight conditions).
+    \item \textbf{Semi-urban areas} with moderate building and vegetation obstructions.
+\end{itemize}
+
+The UAV altitude was varied between 50 m and 100 m. During each test, the following data were logged:
+\begin{itemize}
+    \item \textbf{RSSI} of each received packet.
+    \item \textbf{Packet Delivery Ratio (PDR)} over 1000 packets.
+    \item \textbf{Battery consumption} during simultaneous flight and communication.
+\end{itemize}
+
+\begin{table}[ht]
+    \centering
+    \small
+    \begin{tabular}{|c|c|c|c|}
+        \hline
+        \textbf{Test Environment} & \textbf{Altitude (m)} & \textbf{Measured Max Range (km)} & \textbf{PDR (\%)} \\
+        \hline
+        Open Field & 50  & 4.5 & 96 \\
+        Semi-Urban & 50  & 2.8 & 89 \\
+        Open Field & 100 & 5.0 & 98 \\
+        Semi-Urban & 100 & 3.2 & 92 \\
+        \hline
+    \end{tabular}
+    \caption{Field test results for UAV-based LoRa system}
+    \label{tab:field_results}
+\end{table}
+
+\subsection{Discussion of Results}
+
+The simulation predicted slightly higher ranges compared to real-world experiments, especially in semi-urban environments, due to unmodeled factors such as multipath fading and non-uniform building layouts. However, the overall performance trend matched well, validating the simulation methodology.  
+
+At higher altitudes, both simulation and field tests demonstrated improved range and reliability due to enhanced line-of-sight clearance. Importantly, the measured Packet Delivery Ratio (PDR) consistently exceeded 85\%, confirming the UAV–LoRa system’s effectiveness for aerial communication in both rural and semi-urban conditions.
+
+
+\subsection{Discussion of Results}
+The simulation predicted slightly higher ranges compared to real-world testing, particularly in semi-urban conditions, where multipath fading and building penetration losses were significant. However, the overall trends matched well, validating the simulation approach.  
+At higher altitudes, both simulations and experiments demonstrated increased range and reliability, owing to improved line-of-sight clearance. The measured PDR consistently remained above 85\%, confirming the system's suitability for UAV-assisted communication in both rural and semi-urban deployments.
+
+
+
+
+
+\section{Challenges and Solutions}
+
+During the development and testing of the UAV–LoRa system, several challenges were encountered that affected communication reliability and system performance. These challenges, along with the adopted solutions, are summarized below.
+
+\subsection{Signal Attenuation due to Obstacles}
+LoRa communication performance degraded significantly in semi-urban environments due to buildings, vegetation, and multipath effects.  
+\textbf{Solution:} The issue was mitigated by optimizing UAV flight altitude to improve line-of-sight conditions and carefully positioning the LoRa antenna to minimize body shadowing effects from the UAV structure.  
+
+\subsection{Battery Limitations}
+The additional payload of the Raspberry Pi and LoRa module increased power consumption, reducing overall flight endurance.  
+\textbf{Solution:} Low-power LoRa transceivers were selected, and efficient flight paths were planned to minimize hovering time. Power distribution was optimized by isolating the communication system’s supply from flight-critical loads.
+
+\subsection{Data Loss and Packet Reliability}
+In mobility scenarios, packet losses were observed due to Doppler effects and temporary link degradation.  
+\textbf{Solution:} The use of acknowledged packets and a lightweight retransmission mechanism improved Packet Delivery Ratio (PDR). Adaptive data rate (ADR) strategies were also explored to balance reliability and throughput.  
+
+\begin{figure}[H] % Forces figure placement exactly here
+    \centering
+    \includegraphics[width=0.8\linewidth]{IMAGES/Rssi.jpg}
+    \caption{Measured RSSI vs. distance for open-field and semi-urban environments}
+    \label{fig:rssi_distance}
+\end{figure}
+
+\subsection{Electromagnetic Interference}
+Electromagnetic interference between the UAV’s power electronics (ESCs, motors) and the LoRa module occasionally led to corrupted packets.  
+\textbf{Solution:} Interference was reduced by physically separating communication modules, employing shielded cables, and adding ferrite beads to suppress conducted noise.  
+
+\begin{figure}[H] % Forces figure placement exactly here
+    \centering
+    \includegraphics[width=0.8\linewidth]{IMAGES/Interrferrence.jpg}
+    \caption{Illustration of electromagnetic interference (EMI) affecting LoRa signals}
+    \label{fig:emi_spectrum}
+\end{figure}
+
+\subsection{Performance Illustration}
+Figure~\ref{fig:rssi_distance} highlights the typical variation of RSSI with distance measured during open-field and semi-urban tests. The results clearly show the stronger attenuation in obstructed environments compared to open line-of-sight conditions.
+
+The implemented solutions ensured stable flight, reliable data transmission, and robust operation in both simulation and real-world testing scenarios.

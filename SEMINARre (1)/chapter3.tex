@@ -1,0 +1,65 @@
+\chapter{System Design}
+
+\section{UAV Platform Integration}
+The UAV is customized to carry the LoRa module, onboard microcontroller, and required sensors.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.85\linewidth]{IMAGES/UAV_STACK.jpg}
+    \caption{Hardware stack of the UAV showing integration of LoRa module and sensors.}
+    \label{fig:uav_stack}
+\end{figure}
+
+\section{Ground Node Integration}
+The ground node acts as an interface between the UAV and the ground station.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.85\linewidth]{IMAGES/Ground_Node.jpg}
+    \caption{Ground node setup for communication with the UAV and ground station.}
+    \label{fig:ground_node}
+\end{figure}
+
+\section{Ground Station Setup}
+The ground station receives telemetry data from the UAV through LoRa.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.85\linewidth]{IMAGES/BASE_STATION_STACK.jpg}
+    \caption{Base station hardware stack for data reception and monitoring.}
+    \label{fig:base_station_stack}
+\end{figure}
+
+\section{System Architecture Overview}
+The overall system architecture supports scalable deployment, efficient data transmission, and real-time monitoring.
+
+\vspace{2em}
+\begin{table}[ht]
+    \centering
+    \resizebox{\textwidth}{!}{
+    \begin{tabular}{|p{0.25\textwidth}|p{0.33\textwidth}|p{0.33\textwidth}|}
+        \hline
+        \textbf{Component} & \textbf{Model/Type} & \textbf{Specifications/Role} \\
+        \hline
+        \multicolumn{3}{|l|}{\textit{\textbf{UAV Components}}} \\ \hline
+        Frame & Quadcopter, Carbon Fiber & Lightweight, robust, supports payload \\
+        Motors & Brushless DC & 920KV, high efficiency \\
+        Propellers & 10-inch, Plastic & Balanced, low vibration \\
+        ESC (Electronic Speed Controller) & 30A & Smooth motor control \\
+        Battery & LiPo 4S, 5200mAh & Provides flight time up to 40 min \\
+        Flight Controller & CUAV 7-Nano & Autonomous flight, sensor integration \\
+        GPS Module & Ublox Neo-M8N & Accurate positioning, navigation \\
+        Telemetry Radio & 433MHz & Real-time control and data link \\
+        Sensors & Temp, Humidity, Pressure & Environmental data acquisition \\
+        \hline
+        \multicolumn{3}{|l|}{\textit{\textbf{LoRa System Components}}} \\ \hline
+        Microcontroller & Raspberry Pi 4 & Quad-core, 4GB RAM, manages data and LoRa module \\
+        LoRa Module & SX1278 & 433 MHz, up to 5 km range \\
+        Gateway & LoRa Gateway & MQTT protocol, real-time logging \\
+        Ground Station PC & Custom & Data storage and visualization \\
+        \hline
+    \end{tabular}
+    }
+    \caption{System hardware specifications: UAV components and LoRa communication modules}
+    \label{tab:hardware_specs}
+\end{table}

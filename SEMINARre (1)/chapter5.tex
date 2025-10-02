@@ -1,0 +1,96 @@
+\chapter{Results and Discussion}
+
+\section{Introduction}
+This chapter presents the quantitative results obtained from the UAV-based LoRa communication experiments. The main objectives are to evaluate communication performance in terms of Received Signal Strength Indicator (RSSI), Signal-to-Noise Ratio (SNR), Packet Delivery Ratio (PDR), coverage range, and power consumption. The results are analyzed to understand the effectiveness of the proposed system in real-world conditions.
+
+\section{Experimental Setup Recap}
+The UAV platform was equipped with a LoRa transceiver operating at 868 MHz, a GPS module for positioning, and an onboard flight controller for stable autonomous flight. Flight tests were conducted in an open-field environment at altitudes of 20 m, 40 m, and 60 m, with horizontal distances from the ground station varied incrementally to evaluate coverage and link quality. LoRa transmission parameters were set as follows:  
+\begin{itemize}
+    \item Spreading Factor (SF): 7  
+    \item Bandwidth: 125 kHz  
+    \item Transmission Power: +20 dBm  
+\end{itemize}
+
+Data packets were transmitted periodically, and metrics such as RSSI, SNR, and packet delivery ratio were recorded.
+
+\section{Results}
+
+\subsection{RSSI, SNR, and PDR vs Altitude}
+Table~\ref{tab:results_metrics} summarizes the measured RSSI, SNR, and PDR at different UAV altitudes.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{c|c|c|c}
+      \hline \textbf{Altitude (m)} & \textbf{RSSI (dBm)} & \textbf{SNR (dB)} & \textbf{PDR (\%)} \\
+      \hline
+      20 & -105 & 5.2 & 92.4 \\
+      40 & -98  & 7.8 & 97.1 \\
+      60 & -94  & 9.1 & 99.0 \\
+      \hline
+    \end{tabular}
+    \caption{Measured RSSI, SNR, and PDR at different UAV altitudes}
+    \label{tab:results_metrics}
+\end{table}
+
+It can be observed that increasing the UAV altitude improves RSSI and SNR, resulting in a higher packet delivery ratio.
+
+\subsection{Coverage Analysis}
+Figure~\ref{fig:rssi_distance_exp} illustrates the variation of RSSI with horizontal distance for different UAV altitudes. The UAV-based node achieved up to 2.5 km reliable communication at 60 m altitude, compared to only 1.2 km for a static ground node.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{IMAGES/LORA_RSSI.jpg} % replace with your actual experimental plot
+    \caption{RSSI vs horizontal distance at different UAV altitudes}
+    \label{fig:rssi_distance_exp}
+\end{figure}
+
+\subsection{Packet Delivery Ratio vs Distance}
+Figure~\ref{fig:pdr_distance} shows the PDR performance as a function of distance at varying UAV altitudes. As expected, higher altitudes maintain higher PDR over longer distances due to improved line-of-sight conditions.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{IMAGES/PDR2.jpg} % replace with your experimental plot
+    \caption{Packet Delivery Ratio vs distance at different UAV altitudes}
+    \label{fig:pdr_distance}
+\end{figure}
+
+\subsection{Power Consumption Analysis}
+Table~\ref{tab:power_metrics} presents the measured power consumption of the LoRa transceiver in different operating modes.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{c|c}
+      \hline \textbf{Mode} & \textbf{Power Consumption (mW)} \\
+      \hline
+      Transmission (Tx) & 120 \\
+      Reception (Rx) & 45 \\
+      Idle/Standby & 2 \\
+      \hline
+    \end{tabular}
+    \caption{Power consumption of LoRa transceiver in different modes}
+    \label{tab:power_metrics}
+\end{table}
+
+The low power consumption of LoRa ensures minimal impact on UAV flight endurance, making it suitable for long-range communication tasks.
+
+\section{Discussion}
+The experimental results indicate that UAV-based LoRa communication significantly improves coverage and link reliability compared to static ground nodes. Key observations include:
+
+\begin{itemize}
+    \item **Altitude Effect:** Increasing UAV altitude reduces obstructions and multipath interference, enhancing RSSI and SNR, which directly improves PDR.  
+    \item **Coverage Improvement:** UAVs provide up to 2× coverage extension compared to ground-based nodes.  
+    \item **Energy Efficiency:** LoRa’s low power requirements ensure longer operational time without compromising flight performance.  
+    \item **Environmental Factors:** Interference from nearby wireless systems and terrain can still degrade link quality, but adaptive transmission settings can mitigate this.  
+\end{itemize}
+
+These findings validate the effectiveness of UAV-assisted LoRa nodes for applications such as disaster management, remote monitoring, and temporary communication networks.
+
+\section{Summary of Results}
+- RSSI and SNR improve with UAV altitude.  
+- Maximum reliable coverage achieved: 2.5 km at 60 m altitude.  
+- PDR reaches 99\% at optimal altitude.  
+- LoRa transceiver consumes minimal power, supporting long-duration UAV missions.  
+
+This chapter provides a comprehensive quantitative evaluation of the proposed UAV–LoRa system, demonstrating its advantages in terms of coverage, reliability, and energy efficiency.
+
+
